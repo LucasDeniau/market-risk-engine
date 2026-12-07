@@ -38,3 +38,11 @@ options:
     - {id: short_put_3m_90,   type: put,  moneyness: 0.90, maturity_months: 3,  notional_eur: -2000000}
     - {id: long_put_6m_95,    type: put,  moneyness: 0.95, maturity_months: 6,  notional_eur: 1500000}
     - {id: long_call_12m_105, type: call, moneyness: 1.05, maturity_months: 12, notional_eur: 1000000}
+
+
+# Surface de vol paramétrique (hypothèses V1, à documenter) :
+# sigma(K,T) = sigma_lt + (vol30j - sigma_lt) e^{-kappa (T - 30/365)} - skew ln(K/F) / sqrt(T)
+vol_surface:
+  sigma_lt: 0.22     # vol de long terme (moyenne historique du VSTOXX)
+  kappa: 1.5         # vitesse de retour vers sigma_lt (par an)
+  skew: 0.20         # pente du skew : put 90 % à 3 mois ≈ +4 points de vol
